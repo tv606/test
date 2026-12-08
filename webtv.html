@@ -14,250 +14,355 @@
     <!-- Video.js CSS -->
     <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
 <style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        -webkit-tap-highlight-color: transparent;
-    }
+:root {
+    --bg-base: #020203;                     /* page base, near black */
+    --glass: rgba(255, 255, 255, 0);        /* list rows: transparent */
+    --glass-hover: rgba(255, 255, 255, 0.05);
+    --glass-active: rgba(255, 255, 255, 0.09);
+    --glass-panel: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.10);
+    --glass-border-strong: rgba(255, 255, 255, 0.28);
+    --accent: #a9c4e6;                      /* single soft ice blue */
+    --text-main: #eef2f8;
+    --text-soft: #aab4c5;
+    --text-dim: #7a8599;
+    --blur: blur(18px) saturate(140%);
+}
 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    background-color: var(--bg-base);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+body {
+    background-color: var(--bg-base);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+    padding-top: max(15px, env(safe-area-inset-top));
+    position: relative;
+}
+
+/* Static soft color patches behind the glass (no animation) */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(90, 120, 190, 0.07), transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(110, 90, 170, 0.05), transparent 45%),
+        radial-gradient(circle at 60% 90%, rgba(60, 130, 150, 0.05), transparent 50%);
+}
+
+.player-section,
+.content-section {
+    position: relative;
+    z-index: 1;
+}
+
+/* Player area */
+.player-section {
+    width: 100%;
+    background-color: transparent;
+    z-index: 10;
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.player-wrapper {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000000;
+    position: relative;
+    overflow: hidden;
+    border-radius: 0;
+    border: 1px solid var(--glass-border);
+}
+
+.iframe-crop-container {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    display: none;
+}
+
+.iframe-crop-container iframe {
+    width: 100%;
+    height: 350%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: none;
+}
+
+.video-js {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Video.js glass controls */
+.video-js .vjs-control-bar {
+    background-color: rgba(255, 255, 255, 0.08);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--glass-border);
+}
+
+.video-js .vjs-play-progress,
+.video-js .vjs-volume-level {
+    background: var(--accent);
+}
+
+.video-js .vjs-big-play-button {
+    background-color: rgba(255, 255, 255, 0.06);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--glass-border-strong);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Square ends on progress and volume bars, no round handle */
+.video-js .vjs-progress-holder,
+.video-js .vjs-play-progress,
+.video-js .vjs-load-progress,
+.video-js .vjs-load-progress div,
+.video-js .vjs-volume-bar,
+.video-js .vjs-volume-level,
+.video-js .vjs-slider {
+    border-radius: 0;
+}
+
+.video-js .vjs-play-progress:before,
+.video-js .vjs-volume-level:before {
+    display: none;
+}
+
+.video-js:hover .vjs-big-play-button,
+.video-js .vjs-big-play-button:focus {
+    background-color: rgba(255, 255, 255, 0.20);
+    border-color: var(--glass-border-strong);
+}
+
+/* Info bar */
+.info-bar {
+    background: var(--glass-panel);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    padding: 0 24px 0 0;
+    height: 50px;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--glass-border);
+    border-radius: 0;
+}
+
+.info-bar h1 {
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--text-main);
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.10);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 35px 0 20px;
+    clip-path: polygon(0 0, 100% 0, 80% 100%, 0 100%);
+}
+
+.current-badge {
+    font-size: 0.95rem;
+    color: var(--text-soft);
+    background-color: transparent;
+    padding: 0;
+    border-radius: 0;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+/* Channel list panel */
+.content-section {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 16px;
+    margin-top: 10px;
+    background: var(--glass-panel);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    border-top: 1px solid var(--glass-border);
+    -webkit-overflow-scrolling: touch;
+}
+
+.section-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    margin-bottom: 16px;
+    padding-left: 8px;
+    font-weight: 700;
+}
+
+.channel-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-bottom: 40px;
+}
+
+/* Channel cards */
+.channel-card {
+    display: flex;
+    align-items: center;
+    padding: 14px 22px;
+    background: var(--glass);
+    border: none !important;
+    border-bottom: 1px solid var(--glass-border) !important;
+    border-left: 3px solid transparent !important;
+    border-radius: 0;
+    cursor: pointer;
+    outline: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.channel-card:hover,
+.channel-card:focus {
+    background: var(--glass-hover);
+}
+
+.channel-card:focus-visible {
+    border-left-color: var(--glass-border-strong) !important;
+}
+
+/* Active channel: more opaque glass, brighter edge, no color change */
+.channel-card.active {
+    background: var(--glass-active) !important;
+    border-left-color: rgba(255, 255, 255, 0.55) !important;
+}
+
+.logo-container {
+    width: 8px;
+    height: 8px;
+    border-radius: 0;
+    background: var(--text-dim);
+    margin-right: 16px;
+    flex-shrink: 0;
+    padding: 0;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.channel-logo {
+    display: none;
+}
+
+.channel-card:hover .logo-container,
+.channel-card:focus .logo-container {
+    background: var(--text-soft);
+}
+
+.channel-card.active .logo-container {
+    background: var(--accent) !important;
+    transform: scale(1.2);
+}
+
+.channel-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.channel-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-soft);
+    letter-spacing: 0.5px;
+}
+
+.channel-type {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    margin-top: 3px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.channel-card:hover .channel-name,
+.channel-card:focus .channel-name {
+    color: var(--text-main);
+}
+
+.channel-card.active .channel-name {
+    color: var(--text-main) !important;
+}
+
+.channel-card.active .channel-type {
+    color: var(--text-soft) !important;
+}
+
+/* Desktop layout */
+@media (min-width: 992px) {
     body {
-        background-color: #000000;
-        color: #ffffff;
-        display: flex;
-        flex-direction: column;
-        height: 100vh;
-        overflow: hidden;
-        padding-top: max(15px, env(safe-area-inset-top));
-    }
-
-    html {
-        scrollbar-color: #0a0a0a #0a0a0a;
-        background-color: #000000;
+        flex-direction: row-reverse;
+        gap: 12px;
+        padding: 12px;
     }
 
     .player-section {
-        width: 100%;
-        background-color: #000000;
-        position: relative;
-        z-index: 10;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
-        display: flex;
+        flex: 1;
+        height: calc(100vh - 24px);
+        padding: 0;
         flex-direction: column-reverse;
     }
 
     .player-wrapper {
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        background: #000000;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .iframe-crop-container {
-        width: 100%;
-        height: 100%;
-        position: absolute;
-        top: 0;
-        left: 0;
-        overflow: hidden;
-        display: none;
-    }
-
-    .iframe-crop-container iframe {
-        width: 100%;
-        height: 350%;
-        position: absolute;
-        top: 0;
-        left: 0;
-        border: none;
-    }
-
-    .video-js {
-        width: 100% !important;
-        height: 100% !important;
-    }
-
-    /* Eğik Üst Bar Stili */
-    .info-bar {
-        background: #000000;
-        padding: 0 24px 0 0;
-        height: 50px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        overflow: hidden;
-        position: relative;
-        border-bottom: none;
-    }
-
-    .info-bar h1 {
-        font-size: 1rem;
-        font-weight: 900;
-        letter-spacing: 1px;
-        color: #8d8d8d;
-        text-transform: uppercase;
-        background: #111111;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        padding: 0 35px 0 20px;
-        clip-path: polygon(0 0, 100% 0, 80% 100%, 0 100%);
-    }
-
-    .current-badge {
-        font-size: 0.95rem;
-        color: #8d8d8d;
-        background-color: transparent;
-        padding: 0;
-        border-radius: 0;
-        font-weight: 900;
-        text-transform: uppercase;
-        letter-spacing: 0.8px;
-    }
-
-    /* Kanal Listesi Alanı */
-    .content-section {
         flex: 1;
-        overflow-y: auto;
-        padding: 20px 16px;
-        background: #0a0a0a;
-        -webkit-overflow-scrolling: touch;
+        height: auto;
+        aspect-ratio: auto;
     }
 
-    .section-title {
-        font-size: 0.75rem;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        color: #666666;
-        margin-bottom: 16px;
-        padding-left: 8px;
-        font-weight: 800;
+    .info-bar {
+        height: 50px;
     }
 
-    .channel-grid {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        padding-bottom: 40px;
+    .content-section {
+        width: 340px;
+        max-width: 340px;
+        height: calc(100vh - 24px);
+        margin-top: 0;
+        border: 1px solid var(--glass-border);
+        border-radius: 0;
     }
+}
 
-    /* Kanal Kartları (Eğik Kesim Uygulandı) */
-    .channel-card {
-        display: flex;
-        align-items: center;
-        padding: 14px 22px;
-        background: #141414;
-        border: none !important;
-        cursor: pointer;
-        outline: none;
-        transition: all 0.2s ease;
-         
-    }
-
-    .channel-card:hover,
-    .channel-card:focus {
-        background: #1f1f1f;
-        transform: translateX(4px);
-    }
-
-    /* Seçili Kanal Kartı */
-    .channel-card.active {
-        background: #292929 !important;
-        
-    }
-
+@media (prefers-reduced-motion: reduce) {
+    .channel-card,
     .logo-container {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #444444;
-        margin-right: 16px;
-        flex-shrink: 0;
-        padding: 0;
-        border: none;
-        transition: all 0.2s ease;
+        transition: none;
     }
-
-    .channel-logo {
-        display: none;
-    }
-
-    .channel-card:hover .logo-container,
-    .channel-card:focus .logo-container {
-        background: #000000;
-    }
-
-    .channel-card.active .logo-container {
-        background: #000000 !important;
-        transform: scale(1.2);
-    }
-
-    .channel-details {
-        display: flex;
-        flex-direction: column;
-    }
-
-    .channel-name {
-        font-size: 0.95rem;
-        font-weight: 700;
-        color: #8d8d8d;
-        letter-spacing: 0.5px;
-    }
-
-    .channel-type {
-        font-size: 0.7rem;
-        color: #666666;
-        margin-top: 3px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-
-    .channel-card.active .channel-name {
-        color: #8d8d8d !important;
-    }
-
-    .channel-card.active .channel-type {
-        color: #9b9b9b  !important;
-    }
-
-    @media (min-width: 992px) {
-        body { 
-            flex-direction: row-reverse;
-        }
-
-        .player-section { 
-            flex: 1; 
-            height: 100vh; 
-            padding: 0; 
-            background: #000000;
-            box-shadow: none;
-            flex-direction: column-reverse;
-        }
-
-
-
-        .player-wrapper { 
-            flex: 1;
-            height: calc(100vh - 50px);
-            aspect-ratio: auto;
-        }
-
-        .info-bar { 
-            height: 50px;
-        }
-
-        .content-section { 
-            width: 340px; 
-            max-width: 340px; 
-            height: 100vh;
-            background: #0a0a0a; 
-            border-right: 1px solid #1a1a1a; 
-            border-left: none;
-        }
-    }
+}
 </style>
 </head>
 <body>
