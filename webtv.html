@@ -15,14 +15,14 @@
     <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
 <style>
 :root {
-    --bg-base: #020203;                     /* page base, near black */
-    --glass: rgba(255, 255, 255, 0);        /* list rows: transparent */
+    --bg-base: #020203;
+    --glass: rgba(255, 255, 255, 0);
     --glass-hover: rgba(255, 255, 255, 0.05);
     --glass-active: rgba(255, 255, 255, 0.09);
     --glass-panel: rgba(255, 255, 255, 0.03);
     --glass-border: rgba(255, 255, 255, 0.10);
     --glass-border-strong: rgba(255, 255, 255, 0.28);
-    --accent: #a9c4e6;                      /* single soft ice blue */
+    --accent: #a9c4e6;
     --text-main: #eef2f8;
     --text-soft: #aab4c5;
     --text-dim: #7a8599;
@@ -54,7 +54,6 @@ body {
     position: relative;
 }
 
-/* Static soft color patches behind the glass (no animation) */
 body::before {
     content: "";
     position: fixed;
@@ -73,7 +72,6 @@ body::before {
     z-index: 1;
 }
 
-/* Player area */
 .player-section {
     width: 100%;
     background-color: transparent;
@@ -116,7 +114,12 @@ body::before {
     height: 100% !important;
 }
 
-/* Video.js glass controls */
+.video-js .vjs-tech {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
 .video-js .vjs-control-bar {
     background-color: rgba(255, 255, 255, 0.08);
     -webkit-backdrop-filter: blur(14px);
@@ -138,7 +141,6 @@ body::before {
     box-shadow: none;
 }
 
-/* Square ends on progress and volume bars, no round handle */
 .video-js .vjs-progress-holder,
 .video-js .vjs-play-progress,
 .video-js .vjs-load-progress,
@@ -160,7 +162,6 @@ body::before {
     border-color: var(--glass-border-strong);
 }
 
-/* Info bar */
 .info-bar {
     background: var(--glass-panel);
     -webkit-backdrop-filter: var(--blur);
@@ -202,7 +203,6 @@ body::before {
     letter-spacing: 0.8px;
 }
 
-/* Channel list panel */
 .content-section {
     flex: 1;
     overflow-y: auto;
@@ -232,7 +232,6 @@ body::before {
     padding-bottom: 40px;
 }
 
-/* Channel cards */
 .channel-card {
     display: flex;
     align-items: center;
@@ -256,7 +255,6 @@ body::before {
     border-left-color: var(--glass-border-strong) !important;
 }
 
-/* Active channel: more opaque glass, brighter edge, no color change */
 .channel-card.active {
     background: var(--glass-active) !important;
     border-left-color: rgba(255, 255, 255, 0.55) !important;
@@ -322,7 +320,6 @@ body::before {
     color: var(--text-soft) !important;
 }
 
-/* Desktop layout */
 @media (min-width: 992px) {
     body {
         flex-direction: row-reverse;
@@ -385,6 +382,7 @@ body::before {
         <div class="channel-grid" id="channelGrid"></div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
     <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/videojs-youtube/3.0.1/videojs-youtube.min.js"></script>
 
@@ -392,8 +390,9 @@ body::before {
         const channels = [
           { name: "WELCOME", logo: "IMG_1030.jpeg", url: "https://lotus.stingray.com/manifest/ose-122ads-montreal/samsungtvplus/master.m3u8", type: "hls" },
           { name: "TLC TR", logo: "IMG_1030.jpeg", url: "https://www.tlctv.com.tr/canli-izle", type: "iframe", cropTop: "-230px" },  
-          { name: "D-MAX TR", logo: "IMG_1030.jpeg", url: "https://www.dmax.com.tr/canli-izle", type: "iframe", cropTop: "-230px" }, 
-            
+          { name: "D-MAX TR", logo: "IMG_1030.jpeg", url: "https://www.dmax.com.tr/canli-izle", type: "iframe", cropTop: "-230px" },
+          { name: "SYFY USA", logo: "IMG_1030.jpeg", url: "http://23.237.104.106:8080/USA_SYFY/index.m3u8 ", type: "hls" }, 
+           
           { name: "FX TR", logo: "IMG_1030.jpeg", url: "https://saran-live.ercdn.net/fx/index.m3u8", type: "hls" },
           { name: "CNBC-E", logo: "IMG_1030.jpeg", url: "https://hnpsechtsc.turknet.ercdn.net/xpnvudnlsv/cnbc-e/cnbc-e_720p.m3u8", type: "hls" },
           { name: "TRT1", logo: "IMG_1030.jpeg", url: "https://tv-trt1.medya.trt.com.tr/master_1080.m3u8", type: "hls" },
@@ -426,26 +425,36 @@ body::before {
 
         ];
 
+
         let activeFocusIndex = 0;
         let player = null;
+        let hlsInstance = null;
 
         const gridContainer = document.getElementById('channelGrid');
         const currentTrackBadge = document.getElementById('currentTrack');
         const iframeContainer = document.getElementById('iframeCropContainer');
         const iframeEl = document.getElementById('tvIframe');
 
+        function destroyHls() {
+            if (hlsInstance) {
+                hlsInstance.destroy();
+                hlsInstance = null;
+            }
+        }
+
         function initApp() {
             player = videojs('main-tv-player', {
-                fluid: false, 
-                fill: true,   
+                fluid: false,
+                fill: true,
                 techOrder: ["html5", "youtube"],
-                youtube: { "iv_load_policy": 3, "modestbranding": 1 }
+                youtube: { "iv_load_policy": 3, "modestbranding": 1 },
+                html5: { hls: { overrideNative: false } }
             });
 
             channels.forEach((channel, idx) => {
                 const card = document.createElement('div');
                 card.className = `channel-card ${idx === 0 ? 'active' : ''}`;
-                card.setAttribute('tabindex', '0'); 
+                card.setAttribute('tabindex', '0');
                 card.setAttribute('data-index', idx);
 
                 card.innerHTML = `
@@ -464,7 +473,7 @@ body::before {
             });
 
             if (channels.length > 0) playStream(channels[0], false);
-            
+
             setTimeout(() => {
                 const initialFocus = document.querySelector('.channel-card');
                 if (initialFocus) initialFocus.focus();
@@ -482,13 +491,15 @@ body::before {
 
         function playStream(channel, shouldPlay = true) {
             currentTrackBadge.innerText = channel.name;
+            destroyHls();
 
             const playerEl = document.getElementById('main-tv-player');
+            const videoTag = playerEl ? playerEl.querySelector('video') : null;
 
             if (channel.type === "iframe") {
                 player.pause();
                 if (playerEl) playerEl.style.display = 'none';
-                
+
                 iframeEl.src = channel.url;
                 iframeEl.style.top = channel.cropTop || "0px";
                 iframeContainer.style.display = 'block';
@@ -500,10 +511,47 @@ body::before {
 
             if (playerEl) playerEl.style.display = 'block';
 
+            const isHls = channel.type === "hls" || channel.url.includes(".m3u8");
+
+            if (isHls && typeof Hls !== "undefined" && Hls.isSupported() && videoTag) {
+                player.pause();
+                videoTag.removeAttribute('src');
+                videoTag.load();
+                hlsInstance = new Hls({
+                    enableWorker: true,
+                    lowLatencyMode: true
+                });
+                hlsInstance.loadSource(channel.url);
+                hlsInstance.attachMedia(videoTag);
+                hlsInstance.on(Hls.Events.MANIFEST_PARSED, function () {
+                    if (shouldPlay) {
+                        videoTag.play().catch(() => console.log("Oynatma başlatılamadı"));
+                    }
+                });
+                hlsInstance.on(Hls.Events.ERROR, function (event, data) {
+                    if (data.fatal) {
+                        if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
+                            hlsInstance.startLoad();
+                        } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
+                            hlsInstance.recoverMediaError();
+                        } else {
+                            destroyHls();
+                        }
+                    }
+                });
+                return;
+            }
+
             if (channel.type === "youtube") {
                 player.src({ src: channel.url, type: "video/youtube" });
+            } else if (isHls && videoTag && videoTag.canPlayType('application/vnd.apple.mpegurl')) {
+                videoTag.src = channel.url;
+                if (shouldPlay) {
+                    videoTag.play().catch(() => console.log("Oynatma başlatılamadı"));
+                }
+                return;
             } else {
-                player.src({ src: channel.url, type: "application/x-mpegURL" });
+                player.src({ src: channel.url, type: isHls ? "application/x-mpegURL" : "video/mp4" });
             }
 
             if (shouldPlay) {
