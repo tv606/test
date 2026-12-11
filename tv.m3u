@@ -1,0 +1,27 @@
+#EXTM3U
+#EXTINF:-1 tvg-chno="1" group-title="Links",ZYLO
+https://amg00711-zylo-amg00711c10-rakuten-fr-6731.playouts.now.amagi.tv/playlist1080p.m3u8
+#EXTINF:-1 tvg-chno="2" group-title="Links",Channel 2
+https://amg00861-amg00861c7-stirr-us-8227.playouts.now.amagi.tv/1080p-en/index.m3u8
+#EXTINF:-1 tvg-chno="3" group-title="Links",Whiplash
+https://cdn.whiplash.cc/whiplash-atlas/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-chno="4" group-title="Links",Sinclairstoryline
+https://fast-channels.sinclairstoryline.com/THENEST/index_1.m3u8
+#EXTINF:-1 tvg-chno="5" group-title="Links",France24
+https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8
+#EXTINF:-1 tvg-chno="6" group-title="Links",BBC
+https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/t=3840/v=pv14/b=5070016/main.m3u8
+#EXTINF:-1 tvg-chno="7" group-title="Links",CBSN
+https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master_24.m3u8
+#EXTINF:-1 tvg-chno="8" group-title="Links",Dwamdstream102
+https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/stream05/streamPlaylist.m3u8
+#EXTINF:-1 tvg-chno="9" group-title="Links",Lotus
+https://lotus.stingray.com/manifest/naturescape-a003-montreal/samsungtvplus/f7ed86a4-b8ac-38e0-a745-710077a95be6/3291200/manifest.m3u8
+#EXTINF:-1 tvg-chno="10" group-title="Links",Autentic
+https://autentic-adventure-earth-1-gb.lg.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-chno="11" group-title="Links",Channel 11
+https://amg01515-amg01515c13-xiaomi-international-4618.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-chno="12" group-title="Links",FTV
+https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01546-ftv-fashiontv-xiaomi/playlist.m3u8
+#EXTINF:-1 tvg-chno="13" group-title="Links",Channel 13
+https://d111bsx9oooqoh.cloudfront.net/playlist_1920x1080.m3u8
