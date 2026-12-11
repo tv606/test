@@ -1,27 +1,55 @@
 #EXTM3U
-#EXTINF:-1 tvg-chno="1" group-title="Links",ZYLO
+#EXTINF:-1 tvg-chno="1" group-title="Links",WELCOME
+https://lotus.stingray.com/manifest/ose-122ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-chno="2" group-title="Links",SYFY USA
+http://23.237.104.106:8080/USA_SYFY/index.m3u8
+#EXTINF:-1 tvg-chno="3" group-title="Links",FX TR
+https://saran-live.ercdn.net/fx/index.m3u8
+#EXTINF:-1 tvg-chno="4" group-title="Links",CNBC-E
+https://hnpsechtsc.turknet.ercdn.net/xpnvudnlsv/cnbc-e/cnbc-e_720p.m3u8
+#EXTINF:-1 tvg-chno="5" group-title="Links",TRT 1
+https://tv-trt1.medya.trt.com.tr/master_1080.m3u8
+#EXTINF:-1 tvg-chno="6" group-title="Links",TRT 2
+https://tv-trt2.medya.trt.com.tr/master_1080.m3u8
+#EXTINF:-1 tvg-chno="7" group-title="Links",TRT BELGESEL
+https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-chno="8" group-title="Links",GZT TV
+https://gzttv-live.lg.mncdn.com/gzttv-live/gzttv/720p.m3u8
+#EXTINF:-1 tvg-chno="9" group-title="Links",TRT SPOR
+https://tv-trtspor1.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-chno="10" group-title="Links",KABEL EINS
+https://dash4.antik.sk/live/test_kabel_eins_tizen/playlist.m3u8
+#EXTINF:-1 tvg-chno="11" group-title="Links",GETFA UK
+https://d1nhni5l2n8hjt.cloudfront.net/gf_720.m3u8
+#EXTINF:-1 tvg-chno="12" group-title="Links",ARTE HD
+https://dash4.antik.sk/live/test_arte_avc_25p/playlist.m3u8
+#EXTINF:-1 tvg-chno="13" group-title="Links",PRO 7
+https://dash4.antik.sk/live/test_pro_sieben_tizen/playlist.m3u8
+#EXTINF:-1 tvg-chno="14" group-title="Links",SAT 1 GOLD
+https://dash4.antik.sk/live/test_sat_eins_gold_tizen/playlist.m3u8
+#EXTINF:-1 tvg-chno="15" group-title="Links",INTO CRIME
 https://amg00711-zylo-amg00711c10-rakuten-fr-6731.playouts.now.amagi.tv/playlist1080p.m3u8
-#EXTINF:-1 tvg-chno="2" group-title="Links",Channel 2
+#EXTINF:-1 tvg-chno="16" group-title="Links",INWILD
 https://amg00861-amg00861c7-stirr-us-8227.playouts.now.amagi.tv/1080p-en/index.m3u8
-#EXTINF:-1 tvg-chno="3" group-title="Links",Whiplash
+#EXTINF:-1 tvg-chno="17" group-title="Links",ATLAS
 https://cdn.whiplash.cc/whiplash-atlas/tracks-v1a1/mono.m3u8
-#EXTINF:-1 tvg-chno="4" group-title="Links",Sinclairstoryline
+#EXTINF:-1 tvg-chno="18" group-title="Links",THE NEST
 https://fast-channels.sinclairstoryline.com/THENEST/index_1.m3u8
-#EXTINF:-1 tvg-chno="5" group-title="Links",France24
+#EXTINF:-1 tvg-chno="19" group-title="Links",FR 24
 https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8
-#EXTINF:-1 tvg-chno="6" group-title="Links",BBC
+#EXTINF:-1 tvg-chno="20" group-title="Links",BBC NEWS
 https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/t=3840/v=pv14/b=5070016/main.m3u8
-#EXTINF:-1 tvg-chno="7" group-title="Links",CBSN
+#EXTINF:-1 tvg-chno="21" group-title="Links",CBS NEWS
 https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master_24.m3u8
-#EXTINF:-1 tvg-chno="8" group-title="Links",Dwamdstream102
+#EXTINF:-1 tvg-chno="22" group-title="Links",DW ENG
 https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/stream05/streamPlaylist.m3u8
-#EXTINF:-1 tvg-chno="9" group-title="Links",Lotus
+#EXTINF:-1 tvg-chno="23" group-title="Links",NATURESCAPE
 https://lotus.stingray.com/manifest/naturescape-a003-montreal/samsungtvplus/f7ed86a4-b8ac-38e0-a745-710077a95be6/3291200/manifest.m3u8
-#EXTINF:-1 tvg-chno="10" group-title="Links",Autentic
+#EXTINF:-1 tvg-chno="24" group-title="Links",EARTH
 https://autentic-adventure-earth-1-gb.lg.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-chno="11" group-title="Links",Channel 11
+#EXTINF:-1 tvg-chno="25" group-title="Links",NATURE TIME
 https://amg01515-amg01515c13-xiaomi-international-4618.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-chno="12" group-title="Links",FTV
+#EXTINF:-1 tvg-chno="39" group-title="Links",FASHION TV
 https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01546-ftv-fashiontv-xiaomi/playlist.m3u8
-#EXTINF:-1 tvg-chno="13" group-title="Links",Channel 13
+#EXTINF:-1 tvg-chno="40" group-title="Links",SPACE LIVE
 https://d111bsx9oooqoh.cloudfront.net/playlist_1920x1080.m3u8
