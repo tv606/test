@@ -15,14 +15,14 @@
     <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
 <style>
 :root {
-    --bg-base: #020203;                     /* page base, near black */
-    --glass: rgba(255, 255, 255, 0);        /* list rows: transparent */
+    --bg-base: #020203;
+    --glass: rgba(255, 255, 255, 0);
     --glass-hover: rgba(255, 255, 255, 0.05);
     --glass-active: rgba(255, 255, 255, 0.09);
     --glass-panel: rgba(255, 255, 255, 0.03);
     --glass-border: rgba(255, 255, 255, 0.10);
     --glass-border-strong: rgba(255, 255, 255, 0.28);
-    --accent: #a9c4e6;                      /* single soft ice blue */
+    --accent: #a9c4e6;
     --text-main: #eef2f8;
     --text-soft: #aab4c5;
     --text-dim: #7a8599;
@@ -54,7 +54,6 @@ body {
     position: relative;
 }
 
-/* Static soft color patches behind the glass (no animation) */
 body::before {
     content: "";
     position: fixed;
@@ -73,7 +72,6 @@ body::before {
     z-index: 1;
 }
 
-/* Player area */
 .player-section {
     width: 100%;
     background-color: transparent;
@@ -116,7 +114,12 @@ body::before {
     height: 100% !important;
 }
 
-/* Video.js glass controls */
+.video-js .vjs-tech {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
 .video-js .vjs-control-bar {
     background-color: rgba(255, 255, 255, 0.08);
     -webkit-backdrop-filter: blur(14px);
@@ -138,7 +141,6 @@ body::before {
     box-shadow: none;
 }
 
-/* Square ends on progress and volume bars, no round handle */
 .video-js .vjs-progress-holder,
 .video-js .vjs-play-progress,
 .video-js .vjs-load-progress,
@@ -160,7 +162,6 @@ body::before {
     border-color: var(--glass-border-strong);
 }
 
-/* Info bar */
 .info-bar {
     background: var(--glass-panel);
     -webkit-backdrop-filter: var(--blur);
@@ -202,7 +203,6 @@ body::before {
     letter-spacing: 0.8px;
 }
 
-/* Channel list panel */
 .content-section {
     flex: 1;
     overflow-y: auto;
@@ -232,7 +232,6 @@ body::before {
     padding-bottom: 40px;
 }
 
-/* Channel cards */
 .channel-card {
     display: flex;
     align-items: center;
@@ -256,7 +255,6 @@ body::before {
     border-left-color: var(--glass-border-strong) !important;
 }
 
-/* Active channel: more opaque glass, brighter edge, no color change */
 .channel-card.active {
     background: var(--glass-active) !important;
     border-left-color: rgba(255, 255, 255, 0.55) !important;
@@ -322,7 +320,6 @@ body::before {
     color: var(--text-soft) !important;
 }
 
-/* Desktop layout */
 @media (min-width: 992px) {
     body {
         flex-direction: row-reverse;
@@ -385,25 +382,57 @@ body::before {
         <div class="channel-grid" id="channelGrid"></div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
     <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/videojs-youtube/3.0.1/videojs-youtube.min.js"></script>
 
     <script>
+    // HTTP streamleri Cloudflare proxy üzerinden geçir
+    const PROXY = 'https://m3u8-proxy.versanode.workers.dev/?url=';
+    function wrapUrl(url) {
+        if (url.startsWith('http://')) {
+            return PROXY + encodeURIComponent(url);
+        }
+        return url; // https ise direkt geç
+    }
+</script>
+
+    <script>
         const channels = [
+
+
+
+
+
+
+
           { name: "WELCOME", logo: "IMG_1030.jpeg", url: "https://lotus.stingray.com/manifest/ose-122ads-montreal/samsungtvplus/master.m3u8", type: "hls" },
           { name: "TLC TR", logo: "IMG_1030.jpeg", url: "https://www.tlctv.com.tr/canli-izle", type: "iframe", cropTop: "-230px" },  
           { name: "D-MAX TR", logo: "IMG_1030.jpeg", url: "https://www.dmax.com.tr/canli-izle", type: "iframe", cropTop: "-230px" }, 
-            
+          { name: "SYFY USA", logo: "IMG_1030.jpeg", url: "http://23.237.104.106:8080/USA_SYFY/index.m3u8", type: "hls" }, 
+          { name: "SKY SPORTS PREMIERE LEAGUE", logo: "IMG_1030.jpeg", url: "http://stream.bottledesk.net/p/AAxBRQEBc2c/index.m3u8", type: "hls" }, 
+          { name: "SKY SPORTS ACTION", logo: "IMG_1030.jpeg", url: "http://stream.bottledesk.net/p/AQNASgYGemc/index.m3u8", type: "hls" }, 
+          { name: "SKY SPORTS F1", logo: "IMG_1030.jpeg", url: "http://stream.bottledesk.net/p/AwZGQwwEZA/index.m3u8", type: "hls" }, 
+          { name: "FXX", logo: "IMG_1030.jpeg", url: "http://23.237.104.27:8080/USA_FXX/index.m3u8", type: "hls" }, 
+          { name: "FX USA", logo: "IMG_1030.jpeg", url: "http://23.237.104.27:8080/USA_FX/index.m3u8", type: "hls" }, 
+          { name: "FOX SPORTS 1", logo: "IMG_1030.jpeg", url: "http://85.237.89.160:9590/usa-s/FOX-SPORTS-1/index.m3u8", type: "hls" }, 
+          { name: "ESPNU", logo: "IMG_1030.jpeg", url: "http://85.237.89.160:9590/usa-s/ESPN-U-HD/index.m3u8", type: "hls" }, 
+          { name: "ESPN", logo: "IMG_1030.jpeg", url: "http://85.237.89.160:9590/usa-s/ESPN-HD/index.m3u8", type: "hls" }, 
+          { name: "ESPN 2", logo: "IMG_1030.jpeg", url: "http://85.237.89.160:9590/usa-s/ESPN-2-HD/index.m3u8", type: "hls" }, 
+          { name: "CINEMAX WEST", logo: "IMG_1030.jpeg", url: "http://23.237.104.106:8080/USA_CINEMAX_WEST/index.m3u8", type: "hls" }, 
+          { name: "CINEMAX HITS", logo: "IMG_1030.jpeg", url: "http://23.237.104.106:8080/USA_MOREMAX/index.m3u8", type: "hls" }, 
+          { name: "CINEMAX CLASSICS", logo: "IMG_1030.jpeg", url: "http://23.237.104.106:8080/USA_5STARMAX/index.m3u8", type: "hls" }, 
+          { name: "ANIMAL PLANET", logo: "IMG_1030.jpeg", url: "http://23.237.104.106:8080/USA_ANIMAL_PLANET/index.m3u8", type: "hls" }, 
           { name: "FX TR", logo: "IMG_1030.jpeg", url: "https://saran-live.ercdn.net/fx/index.m3u8", type: "hls" },
+          { name: "TLC TR", logo: "IMG_1030.jpeg", url: "https://www.tlctv.com.tr/canli-izle", type: "iframe", cropTop: "-230px" },  
+          { name: "D-MAX TR", logo: "IMG_1030.jpeg", url: "https://www.dmax.com.tr/canli-izle", type: "iframe", cropTop: "-230px" },
           { name: "CNBC-E", logo: "IMG_1030.jpeg", url: "https://hnpsechtsc.turknet.ercdn.net/xpnvudnlsv/cnbc-e/cnbc-e_720p.m3u8", type: "hls" },
           { name: "TRT1", logo: "IMG_1030.jpeg", url: "https://tv-trt1.medya.trt.com.tr/master_1080.m3u8", type: "hls" },
           { name: "TRT2", logo: "IMG_1030.jpeg", url: "https://tv-trt2.medya.trt.com.tr/master_1080.m3u8", type: "hls" },
           { name: "TRT BELGESEL", logo: "IMG_1030.jpeg", url: "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8", type: "hls" },
           { name: "GZT", logo: "IMG_1030.jpeg", url: "https://gzttv-live.lg.mncdn.com/gzttv-live/gzttv/720p.m3u8", type: "hls" },
           { name: "TRT SPOR", logo: "IMG_1030.jpeg", url: "https://tv-trtspor1.medya.trt.com.tr/master.m3u8", type: "hls" },
-         
           { name: "KABEL EINS", logo: "IMG_1030.jpeg", url: "https://dash4.antik.sk/live/test_kabel_eins_tizen/playlist.m3u8", type: "hls" },
-          
           { name: "GETFA UK", logo: "IMG_1030.jpeg", url: "https://d1nhni5l2n8hjt.cloudfront.net/gf_720.m3u8", type: "hls" },
           { name: "ARTE HD", logo: "IMG_1030.jpeg", url: "https://dash4.antik.sk/live/test_arte_avc_25p/playlist.m3u8", type: "hls" },
           { name: "PRO 7", logo: "IMG_1030.jpeg", url: "https://dash4.antik.sk/live/test_pro_sieben_tizen/playlist.m3u8", type: "hls" },
@@ -414,10 +443,8 @@ body::before {
           { name: "THE NEST", logo: "IMG_1030.jpeg", url: "https://fast-channels.sinclairstoryline.com/THENEST/index_1.m3u8", type: "hls" },
           { name: "FRANCE 24", logo: "IMG_1030.jpeg", url: "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8", type: "hls" },
           { name: "BBC NEWS", logo: "IMG_1030.jpeg", url: "https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/t=3840/v=pv14/b=5070016/main.m3u8", type: "hls" },
-        
           { name: "CBS NEWS", logo: "IMG_1030.jpeg", url: "https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master_24.m3u8", type: "hls" },
           { name: "DW ENG", logo: "IMG_1030.jpeg", url: "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/stream05/streamPlaylist.m3u8", type: "hls" },
-           
           { name: "NATURESCAPE", logo: "IMG_1030.jpeg", url: "https://lotus.stingray.com/manifest/naturescape-a003-montreal/samsungtvplus/f7ed86a4-b8ac-38e0-a745-710077a95be6/3291200/manifest.m3u8", type: "hls" },
           { name: "EARTH", logo: "IMG_1030.jpeg", url: "https://autentic-adventure-earth-1-gb.lg.wurl.tv/playlist.m3u8", type: "hls" },
           { name: "NATURE TIME", logo: "IMG_1030.jpeg", url: "https://amg01515-amg01515c13-xiaomi-international-4618.playouts.now.amagi.tv/playlist.m3u8", type: "hls" },
@@ -426,26 +453,36 @@ body::before {
 
         ];
 
+
         let activeFocusIndex = 0;
         let player = null;
+        let hlsInstance = null;
 
         const gridContainer = document.getElementById('channelGrid');
         const currentTrackBadge = document.getElementById('currentTrack');
         const iframeContainer = document.getElementById('iframeCropContainer');
         const iframeEl = document.getElementById('tvIframe');
 
+        function destroyHls() {
+            if (hlsInstance) {
+                hlsInstance.destroy();
+                hlsInstance = null;
+            }
+        }
+
         function initApp() {
             player = videojs('main-tv-player', {
-                fluid: false, 
-                fill: true,   
+                fluid: false,
+                fill: true,
                 techOrder: ["html5", "youtube"],
-                youtube: { "iv_load_policy": 3, "modestbranding": 1 }
+                youtube: { "iv_load_policy": 3, "modestbranding": 1 },
+                html5: { hls: { overrideNative: false } }
             });
 
             channels.forEach((channel, idx) => {
                 const card = document.createElement('div');
                 card.className = `channel-card ${idx === 0 ? 'active' : ''}`;
-                card.setAttribute('tabindex', '0'); 
+                card.setAttribute('tabindex', '0');
                 card.setAttribute('data-index', idx);
 
                 card.innerHTML = `
@@ -464,7 +501,7 @@ body::before {
             });
 
             if (channels.length > 0) playStream(channels[0], false);
-            
+
             setTimeout(() => {
                 const initialFocus = document.querySelector('.channel-card');
                 if (initialFocus) initialFocus.focus();
@@ -482,13 +519,15 @@ body::before {
 
         function playStream(channel, shouldPlay = true) {
             currentTrackBadge.innerText = channel.name;
+            destroyHls();
 
             const playerEl = document.getElementById('main-tv-player');
+            const videoTag = playerEl ? playerEl.querySelector('video') : null;
 
             if (channel.type === "iframe") {
                 player.pause();
                 if (playerEl) playerEl.style.display = 'none';
-                
+
                 iframeEl.src = channel.url;
                 iframeEl.style.top = channel.cropTop || "0px";
                 iframeContainer.style.display = 'block';
@@ -500,10 +539,47 @@ body::before {
 
             if (playerEl) playerEl.style.display = 'block';
 
+            const isHls = channel.type === "hls" || channel.url.includes(".m3u8");
+
+            if (isHls && typeof Hls !== "undefined" && Hls.isSupported() && videoTag) {
+                player.pause();
+                videoTag.removeAttribute('src');
+                videoTag.load();
+                hlsInstance = new Hls({
+                    enableWorker: true,
+                    lowLatencyMode: true
+                });
+                hlsInstance.loadSource(wrapUrl(channel.url));
+                hlsInstance.attachMedia(videoTag);
+                hlsInstance.on(Hls.Events.MANIFEST_PARSED, function () {
+                    if (shouldPlay) {
+                        videoTag.play().catch(() => console.log("Oynatma başlatılamadı"));
+                    }
+                });
+                hlsInstance.on(Hls.Events.ERROR, function (event, data) {
+                    if (data.fatal) {
+                        if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
+                            hlsInstance.startLoad();
+                        } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
+                            hlsInstance.recoverMediaError();
+                        } else {
+                            destroyHls();
+                        }
+                    }
+                });
+                return;
+            }
+
             if (channel.type === "youtube") {
                 player.src({ src: channel.url, type: "video/youtube" });
+            } else if (isHls && videoTag && videoTag.canPlayType('application/vnd.apple.mpegurl')) {
+                videoTag.src = wrapUrl(channel.url);
+                if (shouldPlay) {
+                    videoTag.play().catch(() => console.log("Oynatma başlatılamadı"));
+                }
+                return;
             } else {
-                player.src({ src: channel.url, type: "application/x-mpegURL" });
+                player.src({ src: wrapUrl(channel.url), type: isHls ? "application/x-mpegURL" : "video/mp4" });
             }
 
             if (shouldPlay) {
